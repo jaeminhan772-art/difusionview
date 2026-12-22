@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://jaeminhan772-art.github.io/difusionview/studio-preview.jpg">
+<meta property="og:url" content="https://jaeminhan772-art.github.io/difusionview/studio.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./icon.png">
+<title>RealityView · AI 이미지 스튜디오</title><meta property="og:title" content="RealityView · AI 이미지 스튜디오">
+<meta name="description" content="카메라 한 대로 장면을 촬영하고 디퓨전으로 새로운 스타일의 이미지를 만들어 보세요."><meta property="og:description" content="촬영한 장면을 원하는 스타일로 바꾸고 원본과 비교해 보세요.">
+<link rel="stylesheet" href="./style.css"><script defer src="./lib/lucide.min.js"></script><script type="module" src="./app.js"></script></head><body>
+<header><nav><strong><i data-lucide="aperture"></i>RealityView</strong><a href="./" style="color:inherit">주행 뷰</a><button id="history"><i data-lucide="images"></i>생성 기록</button><button id="help" aria-label="사용 방법"><i data-lucide="circle-help"></i></button></nav></header>
+<main><section class="viewer">
+<div class="bar"><h1>미리보기</h1><small id="sample">예시 이미지</small><div class="spacer"></div><button id="save" title="이미지 저장" aria-label="이미지 저장"><i data-lucide="download"></i></button><button id="expand" title="크게 보기" aria-label="크게 보기"><i data-lucide="maximize"></i></button></div>
+<div id="stage"><img id="after" src="./dream.jpg" alt="판타지 스타일 변환 예시"><img id="before" src="./lake.jpg" alt="원본"><video muted autoplay playsinline hidden></video>
+<span class="tag" id="left">원본</span><span class="tag" id="right"><i data-lucide="sparkles"></i>생성 결과</span>
+<div id="split"><b><i data-lucide="chevrons-left-right"></i></b></div><input id="drag" type="range" aria-label="원본과 생성 결과 비교" value="46">
+<button id="closeZoom" hidden aria-label="크게 보기 닫기"><i data-lucide="x"></i></button>
+<div hidden id="waiting" role="status"><i data-lucide="loader-circle"></i><p>이미지를 생성하고 있어요</p><span id="elapsed"></span><button id="cancel">생성 취소</button></div></div>
+<div class="tools"><button id="camera"><i data-lucide="camera"></i>카메라 켜기</button><button id="upload"><i data-lucide="image-up"></i>이미지 불러오기</button><input type="file" accept="image/*" aria-label="사진 선택" id="file" hidden><button id="capture" hidden><i data-lucide="camera"></i>촬영하기</button><button hidden id="stop">취소</button><button id="reset" title="예시로 초기화" aria-label="예시로 초기화"><i data-lucide="rotate-ccw"></i></button></div>
+<p id="message" role="alert"></p></section>
+<section class="settings"><div class="bar"><i data-lucide="sliders-horizontal"></i><h2>생성 설정</h2></div>
+<h3>스타일</h3><div id="styles"></div>
+<label for="prompt">프롬프트</label><div class="field"><textarea id="prompt" maxlength="300" placeholder="원하는 장면을 설명해 주세요"></textarea><output id="counter" for="prompt"></output></div>
+<label for="strength">변환 강도 <output id="power" for="strength">70%</output></label><input id="strength" type="range" value="70" min="1" max="100"><div class="ends"><span>원본 유지</span><span>스타일 강조</span></div>
+<button id="create"><i data-lucide="sparkles"></i>디퓨전으로 생성하기</button>
+<div id="price">기기에서 처리 · 첫 다운로드 약 2.6GB</div>
+<button id="filter">다운로드 없이 필터 적용</button></section></main>
+<dialog><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="닫기"><i data-lucide="x"></i></button></div><div id="content"></div></dialog></body></html>

@@ -1,23 +1,21 @@
 <!doctype html><html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RealityView · AI 이미지 스튜디오</title><meta property="og:title" content="RealityView · AI 이미지 스튜디오">
-<meta name="description" content="카메라 한 대로 장면을 촬영하고 디퓨전으로 새로운 스타일의 이미지를 만들어 보세요."><meta property="og:description" content="촬영한 장면을 원하는 스타일로 바꾸고 원본과 비교해 보세요.">
-<link rel="stylesheet" href="./style.css"><script defer src="./lib/lucide.min.js"></script><script type="module" src="./app.js"></script></head><body>
-<header><nav><strong><i data-lucide="aperture"></i>RealityView</strong><button id="history"><i data-lucide="images"></i>생성 기록</button><button id="help" aria-label="사용 방법"><i data-lucide="circle-help"></i></button></nav></header>
-<main><section class="viewer">
-<div class="bar"><h1>미리보기</h1><small id="sample">예시 이미지</small><div class="spacer"></div><button id="save" title="이미지 저장" aria-label="이미지 저장"><i data-lucide="download"></i></button><button id="expand" title="크게 보기" aria-label="크게 보기"><i data-lucide="maximize"></i></button></div>
-<div id="stage"><img id="after" src="./dream.jpg" alt="판타지 스타일 변환 예시"><img id="before" src="./lake.jpg" alt="원본"><video muted autoplay playsinline hidden></video>
-<span class="tag" id="left">원본</span><span class="tag" id="right"><i data-lucide="sparkles"></i>생성 결과</span>
-<div id="split"><b><i data-lucide="chevrons-left-right"></i></b></div><input id="drag" type="range" aria-label="원본과 생성 결과 비교" value="46">
-<button id="closeZoom" hidden aria-label="크게 보기 닫기"><i data-lucide="x"></i></button>
-<div hidden id="waiting" role="status"><i data-lucide="loader-circle"></i><p>이미지를 생성하고 있어요</p><span id="elapsed"></span><button id="cancel">생성 취소</button></div></div>
-<div class="tools"><button id="camera"><i data-lucide="camera"></i>카메라 켜기</button><button id="upload"><i data-lucide="image-up"></i>이미지 불러오기</button><input type="file" accept="image/*" id="file" hidden><button id="capture" hidden><i data-lucide="camera"></i>촬영하기</button><button hidden id="stop">취소</button><button id="reset" title="예시로 초기화" aria-label="예시로 초기화"><i data-lucide="rotate-ccw"></i></button></div>
-<p id="message" role="alert"></p></section>
-<section class="settings"><div class="bar"><i data-lucide="sliders-horizontal"></i><h2>생성 설정</h2></div>
-<h3>스타일</h3><div id="styles"></div>
-<label for="prompt">프롬프트</label><div class="field"><textarea id="prompt" maxlength="300" placeholder="원하는 장면을 설명해 주세요"></textarea><output id="counter" for="prompt"></output></div>
-<label for="strength">변환 강도 <output id="power" for="strength">70%</output></label><input id="strength" type="range" value="70" min="1" max="100"><div class="ends"><span>원본 유지</span><span>스타일 강조</span></div>
-<button id="create"><i data-lucide="sparkles"></i>디퓨전으로 생성하기</button>
-<div id="price">기기에서 처리 · 첫 다운로드 약 2.6GB</div>
-<button id="filter">다운로드 없이 필터 적용</button></section></main>
-<dialog><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="닫기"><i data-lucide="x"></i></button></div><div id="content"></div></dialog></body></html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:image" content="https://jaeminhan772-art.github.io/difusionview/drive-preview.jpg">
+<meta property="og:url" content="https://jaeminhan772-art.github.io/difusionview/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="./icon.png">
+<title>RealityView · 단일 카메라 주행 뷰</title><meta name="description" content="카메라 한 대로 전방 영상의 깊이를 추정하고 차량 뒤쪽 위에서 바라보세요.">
+<meta property="og:title" content="RealityView · 단일 카메라 주행 뷰"><meta property="og:description" content="전방 영상과 가상 입체 시점, 깊이 지도를 비교해 보세요.">
+<link rel="stylesheet" href="./drive.css"><script defer src="./lib/lucide.min.js"></script><script type="module" src="./drive.js"></script></head><body>
+<header><strong><i data-lucide="aperture"></i>RealityView</strong><a href="./studio.html"><i data-lucide="image"></i>이미지 스튜디오</a><span class="sep"></span><button id="help" aria-label="사용 방법"><i data-lucide="circle-help"></i></button></header>
+<main><div id="viewer">
+<video id="video" muted playsinline loop preload="auto" src="./drive.webm" hidden></video><canvas id="scene" aria-label="주행 시점 변환 영상"></canvas><div id="shade"></div><img id="car" src="./car.svg" alt="내 차량 위치를 나타내는 가상 자동차">
+<div class="row"><span class="pill" id="source">예시 영상</span>
+<nav aria-label="보기 방식"><button aria-pressed="true"><i data-lucide="box"></i>입체 시점</button><button aria-pressed="false"><i data-lucide="video"></i>전방 원본</button><button aria-pressed="false"><i data-lucide="layers"></i>깊이 지도</button></nav>
+<button id="snapshot" class="glass" aria-label="현재 화면 저장" title="현재 화면 저장"><i data-lucide="download"></i></button></div>
+<div id="tools"><button id="up" aria-label="시점 높이기"><i data-lucide="plus"></i></button><output id="height">1.0×</output><button id="down" aria-label="시점 낮추기"><i data-lucide="minus"></i></button></div>
+<div id="state" class="status" role="status">깊이 모델 준비 중</div><button id="expand" class="glass" aria-label="전체 화면 전환"><i data-lucide="maximize"></i></button></div>
+<div class="dock"><button id="camera"><i data-lucide="camera"></i><span>카메라 켜기</span></button><button id="upload"><i data-lucide="folder-open"></i>영상 불러오기</button><input type="file" id="file" hidden accept="video/*" aria-label="주행 영상 파일"><span class="sep"></span><button id="play" aria-label="재생"><i data-lucide="play"></i></button><input type="range" id="seek" value="0" min="0" max="13" step="0.01" aria-label="영상 재생 위치"><span id="clock">00:00 / 00:13</span><button id="reset" aria-label="예시 영상으로 돌아가기" title="예시 영상으로 돌아가기"><i data-lucide="rotate-ccw"></i></button></div>
+<div id="error" role="alert"></div>
+<footer><i data-lucide="info"></i>전방 영상으로 추정한 가상 시점이에요. 격자는 카메라에 보이지 않는 영역이며, 주행·주차 판단에 사용하지 마세요.</footer></main>
+<dialog><h2>카메라 한 대로 보는 주행 뷰</h2><p>카메라를 정면을 향해 수평으로 두세요. 가로 영상이 가장 잘 맞아요. 녹화 영상을 불러오거나 예시 영상을 재생해도 돼요.</p><p>입체 시점은 화면의 각 부분이 얼마나 가까운지 추정해 시점을 옮겨요. 자동차는 위치를 설명하기 위한 그림이에요. +와 −로 높이를 조절하세요.</p><p>깊이 지도에서는 가까울수록 밝게 보여요. 실제 거리와 다를 수 있고, 빠르게 움직이는 물체가 일그러지거나 늦게 보일 수 있어요.</p><p>영상은 현재 기기에서만 처리해요. 저장 버튼을 누르면 현재 화면 한 장을 내려받아요.</p><button>닫기</button></dialog>
+</body></html>
